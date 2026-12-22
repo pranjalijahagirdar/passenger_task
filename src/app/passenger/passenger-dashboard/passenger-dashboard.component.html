@@ -1,0 +1,27 @@
+<h1 class="heading alert alert-info text-white mt-2 text-center">Passenger Details Task</h1>
+<div class="container mt-5">
+    <div class="row justify-content-center">
+    <div class="col-md-8 mb-3">
+        
+        <app-passenger-count
+        [checkInCount]="checkInCount"
+        [totalCount]="passArr.length">
+        </app-passenger-count>
+       
+        <div class="card shadow mb-2">
+            <div class="card-body">
+                <ul class="list-group">
+                    <li *ngFor="let pass of passArr" class="list-group-item">
+                        {{pass.fullname}}
+                    </li>
+                </ul>
+            </div>
+        </div>
+<app-passenger-card
+    *ngFor="let pass of passArr"
+    [passObj]="pass"
+    (emitRemoveFlag)="getRemoveNotification($event)">
+</app-passenger-card>
+</div>
+</div>
+</div>
